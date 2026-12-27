@@ -45,7 +45,8 @@ item 14.
 And the fourteenth is the set's **first point-and-click**, which matters
 because it is the first title here whose *content* is text rather than
 artwork. It supplied the section 9 numbers this document had been unable to
-fill in, a **bytecode interpreter** nothing in the set had shown before, and
+fill in, a **markup language inside the text** nothing in the set had shown
+before (this line used to say "bytecode interpreter"; see open item 25a), and
 the correction that matters most operationally — **the Akiko scan carried from
 Guardian was looking at two of the eight address registers and returns a false
 negative**. See section 4.
@@ -99,7 +100,7 @@ and open items 38–40.
 | [Guardian](https://github.com/vs-sr-dev/cd32-guardian-doc) | **1994** | Acid Software — a **CD32-first** third-person polygon shooter, and the first genuine real-time triangle rasteriser in this set. 61 files, **none of them compressed**, 1,193 sectors, 0.40 % of a CD, twelve Red Book tracks the game plays out of the disc's own TOC. A **six-plane HUD panel stacked over a four-plane 3D view**, 24-bit colour reached through `BPLCON4`'s `BPLAM`, the pad clocked by hand on **both ports**, and a rasteriser that fills each polygon scanline with **one Blitter cookie-cut across all four interleaved planes** — so Akiko is zero again |
 | [Banshee](https://github.com/vs-sr-dev/cd32-banshee-doc) | **1994** | Core Design, UK — the same label as Dragonstone and **written by a two-person Danish team**, which makes it the first same-label control here. 45 files, 37 RNC ProPack 1, 1,455 sectors, **0.44 % of a CD**; five minutes of Red Book played out of the drive; a **live developer hook in the pressed boot script**; and a 274 KB program nothing runs, holding a **640 × 512 interlaced HAM8** picture behind RNC ProPack **method 2** |
 | [Fire & Ice](https://github.com/vs-sr-dev/cd32-fireandice-doc) | **1994** | Graftgold / Renegade, UK — a 1992 Amiga floppy platform game on CD32, and the **third `D J Pocock` master**. 29 files, **22 Red Book tracks** and 50:33 of music against a 1,270-sector data track; 21 files packed with **PowerPacker 2.0, the seventh cruncher here**, plus **29 more PP20 streams nested inside them that entropy cannot see**; an eight-plane dual-playfield AGA display run almost entirely from one copper list; and a floppy disk-swap prompt and a manual copy-protection prompt still in the pressed executable |
-| [Universe](https://github.com/vs-sr-dev/cd32-universe-doc) | **1994** | Core Design, UK — the **third disc from this label** and the set's **first point-and-click**. 52 files, 47 RNC ProPack 1 nested **three levels deep** (342 validated streams), 2,429 sectors, **0.73 % of a CD** against **23 Red Book tracks and 40:37 of music**; **602 KB of prose in four complete languages**; a **16-opcode bytecode interpreter** with an explicit program counter; the CD-ROM *and* the CD32's serial EEPROM driven by hand through Akiko with the OS switched off; a six-plane **Extra-Half-Brite** display on AGA silicon with `FMODE = 0`; and the **fourth `D J Pocock` master**, leaving 232 sectors exactly as predicted |
+| [Universe](https://github.com/vs-sr-dev/cd32-universe-doc) | **1994** | Core Design, UK — the **third disc from this label** and the set's **first point-and-click**. 52 files, 47 RNC ProPack 1 nested **three levels deep** (342 validated streams), 2,429 sectors, **0.73 % of a CD** against **23 Red Book tracks and 40:37 of music**; **602 KB of prose in four complete languages**; room logic in **native 68000 overlays**, one per room, beside a **16-code markup** for the information terminals and a 41-command animation language (corrected 2026-12-27: this row used to say "bytecode interpreter"); the CD-ROM *and* the CD32's serial EEPROM driven by hand through Akiko with the OS switched off; a six-plane **Extra-Half-Brite** display on AGA silicon with `FMODE = 0`; and the **fourth `D J Pocock` master**, leaving 232 sectors exactly as predicted |
 | [Superfrog](https://github.com/vs-sr-dev/cd32-superfrog-doc) | **1994** | Team 17, UK — a 1993 floppy platformer, and the set's only **compilation**: Superfrog is 50.5 % of the bytes against a *Super Stardust* demo at 39.6 % and an *Arcade Pool* demo at 7.4 %, so most questions get asked three times on one master. 221 files, **no audio track**, 4,164 sectors, **1.26 % of a CD**. **96 Imploder files, 158 validated streams at depth 2**, and the game alone is **13,336,690 bytes resident — 0.64 % past Marvin's ceiling** while its on-disc 4.10 MB sits well inside the band, so the two readings disagree for the first time. The **cruncher follows the label** and the **`.TM` block follows the tool**, both predicted in writing and pointing opposite ways, with the mechanism on the disc: preparer `Kenny Grant` is a **third** preparer pattern and `s/T17Menu`'s `$VER:` names him as the menu's author. The **1993 three-floppy layout is recovered byte-exact** from the CD binary, the music is **37 The Player modules** in a fifth place the checklist did not list, and the manual is a **markup language shipped in source** with a doubled paste in the English original |
 | [Gunship 2000](https://github.com/vs-sr-dev/cd32-gunship2000-doc) | **1994** | MicroProse — the **first flight simulator** here and the **first non-British publisher**, so the first test of whether ISOCD mastering practice follows the label. 140 files, five Red Book tracks, and the **second-largest data track in the set** at 157.84 MB — of which **63.4 % is a hole of exactly 100 MiB of zeros** and 86.9 % of the file bytes are CDXL video, leaving a 7.98 MB game. 542 RNC ProPack **method 2** streams; a resource archive that uses `LoadSeg`'s relocation table as its own pointer fixup; the game's own IFF data files written **little-endian**; a complete, unreachable **Pirates! Gold demo** with CD32 language detection; and the **fifth `D J Pocock` master**, leaving 232 sectors exactly as predicted |
 | [Prey: An Alien Encounter, **CDTV**](https://github.com/vs-sr-dev/cd32-prey-doc/blob/main/docs/09-cdtv-1992.md) | **1992** | The same game a year earlier, published by KirkMoreno alone. **The first disc here not mastered with ISOCD**, the first CDTV disc, the oldest master by fourteen months, and the control that corrected two claims about the other three. 1,453 files, of which **1,201 are byte-identical to the CD32 release** |
@@ -5581,8 +5582,20 @@ be split** the next time it is touched.
     the **complement** of the opcode (`neg.b` + `subq #1`), which is what
     makes Universe's commands `$F0`–`$FF` and every lower byte inline data.
     And a handler that adds a constant to a **variable** rather than to a
-    register is advancing a program counter: that variable is the VM's PC, and
-    the constant is the instruction length. (Sections 4 and 6.)
+    register is advancing a position in a stream: that variable is the read
+    position, and the constant is the length of the command.
+    (Sections 4 and 6.)
+
+    **CORRECTION, 2026-12-27: finding the table does not say what it
+    interprets.** This step used to call that variable "the VM's PC", and
+    Universe's documentation described a script VM on the strength of it. The
+    16-entry table belongs to the **text renderer of the information
+    terminals**, and its codes are colour, speed, pause and clickable links; the
+    41-entry one is the **animation sequencer**. The game's logic is in neither:
+    it is native 68000 code in 54 room overlays, calling the engine through a
+    123-entry vector table. So **read what the handlers do, and find who calls
+    the dispatcher, before naming it** — and look for code inside the *data*
+    files before concluding that the logic is interpreted.
 
 33. **On a text-heavy disc, fix the string-table model before believing the
     text total.** Assume nothing about a length field, about offsets being
@@ -6967,7 +6980,22 @@ the disc that gave it.
     The original entry:
 
 25a. **New - how common is a script interpreter, and what does its opcode space
-    look like?** [Universe] is the first disc here with a genuine bytecode VM:
+    look like?**
+
+    **CORRECTION, 2026-12-27: Universe does not have a script VM, and this item
+    was built on the claim that it did.** The 16 "opcodes" are the control codes
+    of a markup language in the text of the information terminals (two of them do
+    set and clear game flags), and the 41-entry table is an animation sequencer,
+    which can also write variables and call native code. The room logic is
+    **native 68000**, one overlay per room. The list of positive and negative
+    longwords is real too, but the pointer to it is null in all 54 overlays. So
+    the point-and-click, the likeliest genre, is **a second negative** beside
+    Gunship 2000. See `docs/05-script-engine.md` in cd32-universe-doc.
+
+    The entry as first written, wrong where it says VM, opcode and program
+    counter:
+
+    [Universe] is the first disc here with a genuine bytecode VM:
     16 opcodes reached through `lea $12(pc),a6 / neg.b d0 / subq #1 / andi #$ff
     / asl #2 / jsr (a6,d0.w)`, so the index is the **complement** of the opcode
     and the commands are `$F0`-`$FF` with every lower byte inline data. Each
